@@ -8,6 +8,7 @@ setup:
 	$(PYTHON) -m venv $(VENV)
 	$(BIN)/python -m pip install -U pip
 	$(BIN)/python -m pip install -e ".[dev]"
+	$(BIN)/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 	$(BIN)/python -m pip install -e model/Kokoro
 
 preflight:

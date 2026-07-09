@@ -26,6 +26,8 @@ make preflight
 
 Thêm ảnh `.png`, `.jpg` hoặc `.webp` vào `assets/images/`. Đây là nguồn fallback khi Gemini không được cấu hình hoặc hết quota.
 
+`make setup` cài Torch CPU để tránh tự tải nhiều GB thư viện CUDA. Nếu máy có GPU NVIDIA, hãy cài lại PyTorch theo phiên bản CUDA của máy rồi đặt `WHISPER_DEVICE=cuda`.
+
 ## Cấu hình
 
 Mở `.env` và đặt:
@@ -80,4 +82,3 @@ make test
 ```
 
 Test tự động không gọi Gemini, không upload YouTube, không tải Kokoro/Whisper model và không cần GPU.
-
