@@ -1,0 +1,32 @@
+# Secrets
+.env
+.env.*
+!.env.example
+model/AI_gemini/key*
+client_secret*.json
+token*.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Models, caches, and generated media
+models/
+outputs/*
+!outputs/.gitkeep
+*.pth
+*.pt
+*.onnx
+
+# Isolated worktrees
+.worktrees/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
