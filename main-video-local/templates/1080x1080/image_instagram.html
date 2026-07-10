@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="template:media-width" content="1080">
+    <meta name="template:media-height" content="1080">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 1080px;
+            height: 1080px;
+            background: #f8fafc;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .page-container {
+            width: 1080px;
+            height: 1080px;
+            padding: 60px 80px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .inner-border {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            right: 25px;
+            bottom: 25px;
+            border: 1px solid #cbd5e1;
+            pointer-events: none;
+        }
+        
+        .header-section {
+            width: 100%;
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .brand-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #64748b;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+        
+        .media-card {
+            width: 880px;
+            height: 600px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            margin: 10px 0;
+        }
+        
+        .media-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .subtitle-section {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        
+        .subtitle-box {
+            width: 800px;
+            text-align: center;
+        }
+        
+        .text {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-style: italic;
+            line-height: 1.5;
+            color: #1e293b;
+            margin: 0;
+        }
+        
+        .text span {
+            color: #94a3b8;
+            border-bottom: 2px solid #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+    <div class="inner-border"></div>
+    <div class="page-container">
+        <div class="header-section">
+            <div class="brand-logo">✨ INSTAGRAM</div>
+        </div>
+        
+        <div class="media-card">
+            <img src="{{image}}" alt="Frame Image">
+        </div>
+        
+        <div class="subtitle-section">
+            <div class="subtitle-box">
+                <div class="text">{{text}}</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

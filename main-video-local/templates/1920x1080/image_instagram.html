@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="template:media-width" content="1920">
+    <meta name="template:media-height" content="1080">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 1920px;
+            height: 1080px;
+            background: #f8fafc;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .page-container {
+            width: 1920px;
+            height: 1080px;
+            padding: 80px 100px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .inner-border {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            right: 30px;
+            bottom: 30px;
+            border: 1px solid #cbd5e1;
+            pointer-events: none;
+        }
+        
+        .media-column {
+            width: 800px;
+            height: 800px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .media-card {
+            width: 800px;
+            height: 800px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .media-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .content-column {
+            width: 800px;
+            height: 800px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 60px 40px;
+            box-sizing: border-box;
+        }
+        
+        .brand-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #64748b;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+        
+        .subtitle-box {
+            width: 100%;
+            text-align: left;
+        }
+        
+        .text {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-style: italic;
+            line-height: 1.6;
+            color: #1e293b;
+            margin: 0;
+        }
+        
+        .text span {
+            color: #94a3b8;
+            border-bottom: 2px solid #cbd5e1;
+        }
+        
+        .footer-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="inner-border"></div>
+    <div class="page-container">
+        <div class="media-column">
+            <div class="media-card">
+                <img src="{{image}}" alt="Frame Image">
+            </div>
+        </div>
+        
+        <div class="content-column">
+            <div class="brand-logo">✨ INSTAGRAM</div>
+            
+            <div class="subtitle-box">
+                <div class="text">{{text}}</div>
+            </div>
+            
+            <div class="footer-text">
+                Aesthetic Feed Collection
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Pixelle-Video Configuration (Local Only)
+# Copy this file to config.yaml if customization is needed
+
+project_name: Pixelle-Video
+
+# ==================== Template Configuration ====================
+template:
+  default_template: "1080x1920/image_default.html"

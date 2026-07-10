@@ -75,3 +75,21 @@ class FasterWhisperTranscriber:
         if not any(segment.text.strip() for segment in segments):
             raise RuntimeError("Whisper không tạo được phụ đề.")
         return write_srt(segments, output)
+
+    def transcribe_words(self, audio: str | Path) -> list[dict[str, Any]]:
+        raw_segments, _ = self._get_model().transcribe(
+            str(audio),
+            language="vi",
+            vad_filter=True,
+            word_timestamps=True,
+        )
+        words = []
+        for segment in raw_segments:
+            if segment.words:
+                for word in segment.words:
+                    words.append({
+                        "word": word.word.strip(),
+                        "start": float(word.start),
+                        "end": float(word.end)
+                    })
+        return words

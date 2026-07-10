@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="template:media-width" content="1080">
+    <meta name="template:media-height" content="1920">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700;800&family=Lexend:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 1080px;
+            height: 1920px;
+            background: #000000;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1080px;
+            height: 1920px;
+            object-fit: cover;
+            z-index: 1;
+        }
+        
+        /* Bottom gradient shading to guarantee subtitle readability */
+        .bottom-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 1080px;
+            height: 800px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0) 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+        
+        .page-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1080px;
+            height: 1920px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 100px 60px 120px 60px;
+            box-sizing: border-box;
+            z-index: 3;
+        }
+        
+        .header-section {
+            width: 100%;
+            text-align: center;
+        }
+        
+        .video-title {
+            font-family: 'Lexend', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 12px 30px;
+            border-radius: 30px;
+            display: inline-block;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .content-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        .subtitle-box {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            width: 900px;
+            padding: 40px;
+            box-sizing: border-box;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+        
+        .text {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.6;
+            color: #ffffff;
+            margin: 0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Highlight styling for active voiceover parts */
+        .text span {
+            color: #facc15;
+            text-shadow: 0 0 10px rgba(250, 204, 21, 0.4);
+        }
+        
+        .footer-section {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .brand-watermark {
+            font-family: 'Lexend', sans-serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.6);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <img class="background-image" src="{{image}}" alt="Frame Image">
+    <div class="bottom-overlay"></div>
+    
+    <div class="page-container">
+        <div class="header-section">
+            <div class="video-title">{{title}}</div>
+        </div>
+        
+        <div class="content-section">
+            <div class="subtitle-box">
+                <div class="text">{{text}}</div>
+            </div>
+        </div>
+        
+        <div class="footer-section">
+            <div class="brand-watermark">🔥 TIKTOK SHORTS</div>
+        </div>
+    </div>
+</body>
+</html>

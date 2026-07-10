@@ -17,9 +17,11 @@ htmlcov/
 .secrets/
 
 # Models, caches, and generated media
+model/
 models/
-outputs/*
-!outputs/.gitkeep
+temp/
+output/
+outputs/
 *.pth
 *.pt
 *.onnx

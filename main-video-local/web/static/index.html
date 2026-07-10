@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sản xuất Video Tự động 0đ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        lexend: ['Lexend', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .glass-panel {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+        .glow-active {
+            box-shadow: 0 0 12px rgba(220, 38, 38, 0.15);
+            border-color: #dc2626 !important;
+        }
+    </style>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="glass-panel sticky top-0 z-50 px-6 py-4 flex justify-between items-center border-b border-slate-200">
+        <div class="flex items-center space-x-3">
+            <span class="text-3xl">🎬</span>
+            <div>
+                <h1 class="font-lexend font-bold text-xl text-slate-900 tracking-wide">Sản xuất Video Tự động 0đ</h1>
+                <p class="text-xs text-slate-500 font-medium">Giao diện Web Local Siêu Tốc (Fast & Light Theme)</p>
+            </div>
+        </div>
+        
+        <!-- Navigation Tabs -->
+        <nav class="flex space-x-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+            <button onclick="switchTab('local-create')" id="tab-local-create" class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 bg-red-600 text-white shadow-lg shadow-red-600/10">
+                🎬 Dựng video cục bộ
+            </button>
+            <button onclick="switchTab('custom-assets')" id="tab-custom-assets" class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">
+                🎨 Tự chọn tài nguyên
+            </button>
+            <button onclick="switchTab('settings')" id="tab-settings" class="px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900">
+                🛠️ Cài đặt hệ thống
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow p-6 max-w-7xl mx-auto w-full grid grid-cols-1 gap-6">
+
+        <!-- ==================================================================== -->
+        <!-- TAB: DỰNG VIDEO CỤC BỘ -->
+        <!-- ==================================================================== -->
+        <div id="panel-local-create" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left Side: Script & Scene Config (8 cols) -->
+            <div class="lg:col-span-8 flex flex-col space-y-6">
+                <!-- Script input mode selection -->
+                <div class="glass-panel p-6 rounded-2xl space-y-4">
+                    <h2 class="text-lg font-lexend font-semibold text-slate-800 flex items-center space-x-2">
+                        <span class="text-red-500">📝</span> <span>Thiết lập kịch bản phân cảnh</span>
+                    </h2>
+                    
+                    <div class="flex items-center space-x-2 bg-slate-100 p-1 rounded-xl border border-slate-200 w-max">
+                        <button onclick="changeScriptModeInput('Auto')" id="btn-mode-auto" class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 border border-slate-200 shadow-sm transition-all duration-150">
+                            Tự động sinh bằng Gemini
+                        </button>
+                        <button onclick="changeScriptModeInput('Manual')" id="btn-mode-manual" class="px-4 py-1.5 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition-all duration-150">
+                            Tự nhập tay phân cảnh
+                        </button>
+                    </div>
+
+                    <!-- Mode: Auto -->
+                    <div id="local-mode-auto" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Chủ đề chính</label>
+                                <input type="text" id="local-topic" placeholder="Ví dụ: 3 bài học đắt giá từ cổ nhân..." class="w-full bg-slate-50 border border-slate-250 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:bg-white focus:border-red-500 placeholder-slate-400 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tệp kịch bản đính kèm (.docx, .txt)</label>
+                                <div class="flex items-center space-x-2">
+                                    <input type="file" id="docx-import-input" accept=".docx,.txt" class="hidden" onchange="importDocxFile(this)">
+                                    <button type="button" onclick="document.getElementById('docx-import-input').click()" class="bg-slate-100 hover:bg-slate-200 border border-slate-250 text-slate-700 font-semibold py-2 px-3 rounded-xl text-xs flex items-center space-x-1">
+                                        <span>📄</span> <span>Tải tệp Word/Text</span>
+                                    </button>
+                                    <span id="docx-import-status" class="text-xs text-slate-400 italic truncate max-w-[150px]">Chưa nhập tệp</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Raw text area (only shown if document is parsed) -->
+                        <div id="imported-text-container" class="hidden">
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Nội dung văn bản phân tích</label>
+                            <textarea id="imported-raw-text" rows="4" placeholder="Nội dung văn bản trích xuất từ tệp..." class="w-full bg-slate-50 border border-slate-250 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:bg-white focus:border-red-500 text-xs"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Thể loại Style kịch bản</label>
+                                <div class="relative">
+                                    <select id="local-script-style" onchange="toggleCharactersInput()" class="w-full bg-slate-50 border border-slate-250 rounded-xl px-3 py-2.5 text-slate-900 focus:bg-white focus:border-red-500 focus:ring-1 focus:ring-red-500/20 appearance-none cursor-pointer text-xs">
+                                        <option value="Thuyết minh/Kể chuyện">📖 Thuyết minh / Kể chuyện</option>
+                                        <option value="Hội thoại/Podcast">🎙️ Hội thoại / Podcast (Nhiều giọng)</option>
+                                        <option value="Review phim/sản phẩm">🎬 Review phim / sản phẩm</option>
+                                        <option value="PR sản phẩm">🛍️ PR / Quảng cáo sản phẩm</option>
+                                        <option value="Kịch kịch tính / Bán hàng">🔥 Kịch tính / Bán hàng (Sale)</option>
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+                                        <svg class="fill-current h-3 w-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tông giọng (Tone)</label>
+                                <div class="relative">
+                                    <select id="local-script-tone" class="w-full bg-slate-50 border border-slate-250 rounded-xl px-3 py-2.5 text-slate-900 focus:bg-white focus:border-red-500 focus:ring-1 focus:ring-red-500/20 appearance-none cursor-pointer text-xs">
+                                        <option value="Mặc định">Mặc định</option>
+                                        <option value="Hài hước, dí dỏm">Hài hước, vui vẻ</option>
+                                        <option value="Trang trọng, nghiêm túc">Nghiêm túc, thuyết phục</option>
+                                        <option value="Giật gân, cuốn hút">Kịch tính, tò mò</option>
+                                        <option value="Sâu lắng, truyền cảm hứng">Xúc động, truyền cảm hứng</option>
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+                                        <svg class="fill-current h-3 w-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dialogue characters configuration (hidden by default, shown for Podcast/Dialogue style) -->
+                        <div id="character-config-container" class="hidden">
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Danh sách nhân vật podcast & Phân vai giọng đọc</label>
+                            <textarea id="local-characters" rows="2" placeholder="Ví dụ: Lan (giọng diem_trinh - nữ miền Nam), Nam (giọng hung_thinh - nam miền Nam)..." class="w-full bg-slate-50 border border-slate-250 rounded-xl px-4 py-2 text-slate-900 focus:outline-none focus:bg-white focus:border-red-500 placeholder-slate-400 text-xs"></textarea>
+                            <p class="text-[10px] text-slate-400 mt-1">Ghi rõ tên nhân vật và chỉ định mã giọng đọc để AI tự động phân vai trong kịch bản.</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Hướng dẫn thêm cho AI (Prompt tùy chỉnh)</label>
+                            <input type="text" id="local-custom-prompt" placeholder="Ví dụ: Tập trung nói về tài chính cá nhân, kịch bản dùng nhiều câu hỏi..." class="w-full bg-slate-50 border border-slate-250 rounded-xl px-4 py-2 text-slate-900 focus:outline-none focus:bg-white focus:border-red-500 placeholder-slate-400 text-xs">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Số lượng phân cảnh cần sinh</label>
+                                <span id="local-scene-count-val" class="text-sm font-bold text-red-600">5</span>
+                            </div>
+                            <input type="range" id="local-scene-count" min="1" max="15" value="5" oninput="document.getElementById('local-scene-count-val').innerText = this.value" class="w-full accent-red-600">
+                        </div>
+
+                        <button onclick="autoGenerateLocalScript()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition-all duration-200 flex items-center justify-center space-x-2 shadow-sm">
+                            <span>✨</span> <span>Tự động phân tích & Sinh kịch bản</span>
+                        </button>
+                    </div>
+
+                    <!-- Mode: Manual / Scene Editor -->
+                    <div id="local-mode-manual" class="space-y-4 hidden">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Danh sách phân cảnh</h3>
+                            <button onclick="addManualScene()" class="text-xs bg-slate-100 hover:bg-slate-250 border border-slate-250 text-slate-700 font-semibold py-1.5 px-3 rounded-lg flex items-center space-x-1">
+                                <span>➕</span> <span>Thêm cảnh mới</span>
+                            </button>
+                        </div>
+                        
+                        <div id="manual-scenes-container" class="space-y-4 max-h-[500px] overflow-y-auto pr-2">
+                            <!-- Dynamic scene cards go here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Template Gallery Selection -->
+                <div class="glass-panel p-6 rounded-2xl space-y-4">
+                    <h2 class="text-lg font-lexend font-semibold text-slate-800 flex items-center space-x-2">
+                        <span class="text-red-500">🎨</span> <span>Kho mẫu thiết kế (Template Gallery)</span>
+                    </h2>
+                    
+                    <!-- Orientation Tabs -->
+                    <div class="flex space-x-1 border-b border-slate-200">
+                        <button onclick="switchTemplateTab('local', '1080x1920')" id="local-tpl-tab-1080x1920" class="px-4 py-2 text-sm font-semibold border-b-2 border-red-500 text-red-500">
+                            Khung dọc (9:16)
+                        </button>
+                        <button onclick="switchTemplateTab('local', '1920x1080')" id="local-tpl-tab-1920x1080" class="px-4 py-2 text-sm font-semibold text-slate-500 hover:text-slate-800">
+                            Khung ngang (16:9)
+                        </button>
+                        <button onclick="switchTemplateTab('local', '1080x1080')" id="local-tpl-tab-1080x1080" class="px-4 py-2 text-sm font-semibold text-slate-500 hover:text-slate-800">
+                            Khung vuông (1:1)
+                        </button>
+                    </div>
+
+                    <!-- Gallery Grid -->
+                    <div id="local-template-gallery" class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Config & Audio (4 cols) -->
+            <div class="lg:col-span-4 flex flex-col space-y-6">
+                <!-- BGM and voice config -->
+                <div class="glass-panel p-6 rounded-2xl space-y-6">
+                    <h2 class="text-lg font-lexend font-semibold text-slate-800 flex items-center space-x-2">
+                        <span class="text-red-500">⚙️</span> <span>Cấu hình thiết kế & Giọng đọc</span>
+                    </h2>
+
+                    <!-- TTS Config -->
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Bộ đọc thuyết minh (TTS Engine)</label>
+                            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-lg border border-slate-200">
+                                <button onclick="selectTtsEngine('local', 'kokoro')" id="local-tts-kokoro" class="py-2 text-xs font-semibold rounded-md bg-white text-slate-900 border border-slate-250 shadow-sm">
+                                    Offline Kokoro
+                                </button>
+                                <button onclick="selectTtsEngine('local', 'edge')" id="local-tts-edge" class="py-2 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-800">
+                                    Online Edge TTS
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Chọn giọng đọc</label>
+                            <!-- Custom dropdown wrap -->
+                            <div class="relative">
+                                <select id="local-voice" class="w-full bg-slate-50 border border-slate-250 rounded-xl px-4 py-2.5 text-slate-900 focus:bg-white focus:border-red-500 focus:ring-1 focus:ring-red-500/20 appearance-none cursor-pointer text-sm">
+                                    <!-- Loaded dynamically -->
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Tốc độ giọng đọc</label>
+                                <span id="local-tts-speed-val" class="text-sm font-bold text-red-600">1.0</span>
+                            </div>
+                            <input type="range" id="local-tts-speed" min="0.5" max="2.0" value="1.0" step="0.1" oninput="document.getElementById('local-tts-speed-val').innerText = this.value" class="w-full accent-red-600">
+                        </div>
+
+                        <button onclick="playTtsPreview('local')" class="w-full bg-slate-100 hover:bg-slate-200 border border-slate-250 text-slate-700 font-semibold py-2 px-4 rounded-xl text-sm transition-all duration-200 flex items-center justify-center space-x-2">
+                            <span>🔊</span> <span>Nghe thử giọng đọc</span>
+                        </button>
+                        
+                        <div id="local-tts-preview-audio-container" class="hidden">
+                            <audio id="local-tts-preview-audio" controls class="w-full mt-2 h-8"></audio>
+                        </div>
+                    </div>
+
+                    <hr class="border-slate-200">
+
+                    <!-- BGM Config -->
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Nhạc nền (BGM)</label>
+                            <div class="relative">
+                                <select id="local-bgm" onchange="toggleBgmVolume('local')" class="w-full bg-slate-50 border border-slate-250 rounded-xl px-4 py-2.5 text-slate-900 focus:bg-white focus:border-red-500 focus:ring-1 focus:ring-red-500/20 appearance-none cursor-pointer text-sm">
+                                    <!-- Loaded dynamically -->
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                                    <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="local-bgm-volume-container" class="hidden">
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Âm lượng nhạc nền</label>
+                                <span id="local-bgm-volume-val" class="text-sm font-bold text-red-600">0.2</span>
+                            </div>
+                            <input type="range" id="local-bgm-volume" min="0.0" max="1.0" value="0.2" step="0.05" oninput="document.getElementById('local-bgm-volume-val').innerText = this.value" class="w-full accent-red-600">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Export Video Preview Card -->
+                <div class="glass-panel p-6 rounded-2xl space-y-6">
+                    <h2 class="text-lg font-lexend font-semibold text-slate-800 flex items-center space-x-2">
+                        <span class="text-red-500">🎬</span> <span>Xuất Video thành phẩm</span>
+                    </h2>
+
+                    <button onclick="startVideoGeneration('local')" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 px-6 rounded-xl text-base tracking-wide shadow-lg shadow-red-600/20 transition-all duration-200 flex items-center justify-center space-x-2">
+                        <span>🚀</span> <span>Bắt đầu sản xuất Video</span>
+                    </button>
+
+                    <!-- Progress tracking -->
+                    <div id="local-progress-container" class="space-y-3 hidden">
+                        <div class="flex justify-between items-center text-xs">
+                            <span id="local-progress-msg" class="text-slate-600 font-medium truncate max-w-[80%]">Đang chuẩn bị...</span>
+                            <span id="local-progress-pct" class="font-bold text-red-600">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div id="local-progress-bar" class="bg-red-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Final video output -->
+                    <div id="local-video-output" class="space-y-4 hidden">
+                        <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider">Xem trước Video thành phẩm</h3>
+                        <video id="local-output-player" controls class="w-full rounded-xl border border-slate-200 shadow-lg"></video>
+                        <a id="local-download-btn" href="#" download class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-xl text-sm transition-all duration-200 flex items-center justify-center space-x-2 shadow-sm">
+                            <span>📥</span> <span>Tải xuống Video thành phẩm</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================================================================== -->
+        <!-- TAB: TỰ CHỌN TÀI NGUYÊN (CUSTOM ASSETS) -->
+        <!-- ==================================================================== -->
+        <div id="panel-custom-assets" class="grid grid-cols-1 lg:grid-cols-12 gap-6 hidden">
+            <!-- Left Column: Media upload & BGM & Template Gallery (4 cols) -->
+            <div class="lg:col-span-4 flex flex-col space-y-6">
+                <!-- Drag and drop assets -->
+                <div class="glass-panel p-6 rounded-2xl space-y-4">
+                    <h2 class="text-lg font-lexend font-semibold text-slate-800 flex items-center space-x-2">
+                        <span class="text-red-500">📂</span> <span>Tải lên tài nguyên (Ảnh/Video)</span>
+                    </h2>
+                    
+                    <div id="drop-zone" class="border-2 border-dashed border-slate-300 hover:border-red-500/50 bg-slate-50 rounded-xl p-8 text-center cursor-pointer transition-all duration-200">
+                        <span class="text-3xl block mb-2">📁</span>
+                        <p class="text-sm font-semibold text-slate-700">Kéo & thả hoặc click để chọn tệp</p>
+                        <p class="text-xs text-slate-500 mt-1">Hỗ trợ JPG, PNG, WEBP, MP4, MOV...</p>
+                        <input type="file" id="custom-file-input" multiple class="hidden">
+                    </div>
+
+                    <!-- Uploaded assets preview -->
+                    <div id="uploaded-assets-container" class="space-y-2 hidden">
+                        <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Tài nguyên đã tải lên (<span id="uploaded-assets-count">0</span>)</h3>
+                        <div id="uploaded-assets-list" class="grid grid-cols-3 gap-2 max-h-[180px] overflow-y-auto pr-1">
+                            <!-- uploaded asset cards dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BGM selection -->
+                <div class="glass-panel p-6 rounded-2xl space-y-4">
+                    <h2 class="text-lg font-lexend font-semibold text-slate-800 flex items-center space-x-2">
+                        <span class="text-red-500">🎵</span> <span>Nhạc nền (BGM)</span>
+                    </h2>
+                    
+                    <div>
+                        <div class="relative">
+                            <select id="custom-bgm" onchange="toggleBgmVolume('custom')" class="w-full bg-slate-50 border border-slate-250 rounded-xl px-4 py-2.5 text-slate-900 focus:bg-white focus:border-red-500 focus:ring-1 focus:ring-red-500/20 appearance-none cursor-pointer text-sm">
+                                <!-- loaded dynamically -->
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="custom-bgm-volume-container" class="hidden">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Âm lượng nhạc nền</label>
+                            <span id="custom-bgm-volume-val" class="text-sm font-bold text-red-600">0.2</span>
+                        </div>
+                        <input type="range" id="custom-bgm-volume" min="0.0" max="1.0" value="0.2" step="0.05" oninput="document.getElementById('custom-bgm-volume-val').innerText = this.value" class="w-full accent-red-600">
+                    </div>
+                </div>
+
+                <!-- Template selection -->
+                <div class="glass-panel p-6 rounded-2xl space-y-4">
+                    <h2 class="text-lg font-lexend font-semibold text-slate-800 flex items-center space-x-2">
+                        <span class="text-red-500">🎨</span> <span>Mẫu thiết kế (Template Gallery)</span>
+                    </h2>
+                    
+                    <div class="flex space-x-1 border-b border-slate-200">
+                        <button onclick="switchTemplateTab('custom', '1080x1920')" id="custom-tpl-tab-1080x1920" class="px-3 py-1.5 text-xs font-semibold border-b-2 border-red-500 text-red-500">
+                            9:16
+                        </button>
+                        <button onclick="switchTemplateTab('custom', '1920x1080')" id="custom-tpl-tab-1920x1080" class="px-3 py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800">
+                            16:9
+                        </button>
+                        <button onclick="switchTemplateTab('custom', '1080x1080')" id="custom-tpl-tab-1080x1080" class="px-3 py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800">
+                            1:1
+                        </button>
+                    </div>
+
+                    <div id="custom-template-gallery" class="grid grid-cols-2 gap-2 pt-1 max-h-[220px] overflow-y-auto pr-1">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Column: Script & Voice settings (4 cols) -->
+            <div class="lg:col-span-4 flex flex-col space-y-6">
+                <div class="glass-panel p-6 rounded-2xl space-y-4">
+                    <h2 class="text-lg font-lexend font-semibold text-slate-800 flex items-center space-x-2">
+                        <span class="text-red-500">📝</span> <span>Thông tin Video & Kịch bản</span>
+                    </h2>
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Tiêu đề Video</label>
+                        <input type="text" id="custom-video-title" placeholder="Ví dụ: Giới thiệu sản phẩm của tôi" class="w-full bg-slate-50 border border-slate-250 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:bg-white focus:border-red-500 text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Mô tả chủ đề / Ý tưởng kịch bản</label>
+                        <textarea id="custom-intent" rows="3" placeholder="Mô tả nội dung bạn muốn truyền đạt..." class="w-full bg-slate-50 border border-slate-250 rounded-xl px-4 py-2.5 text-slate-900 focus:outline-none focus:bg-white focus:border-red-500 text-sm"></textarea>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Thời lượng video mong muốn (Giây)</label>
+                            <span id="custom-duration-val" class="text-sm font-bold text-red-600">30</span>
+                        </div>
+                        <input type="range" id="custom-duration" min="10" max="120" value="30" step="5" oninput="document.getElementById('custom-duration-val').innerText = this.value" class="w-full accent-red-600">
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl space-y-4">
+                    <h2 class="text-lg font-lexend font-semibold text-slate-800 flex items-center space-x-2">
+                        <span class="text-red-500">🎙&🔍</span> <span>Thuyết minh & Phân tích AI</span>
+                    </h2>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Bộ đọc thuyết minh (TTS Engine)</label>
+                        <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-lg border border-slate-200">
+                            <button onclick="selectTtsEngine('custom', 'kokoro')" id="custom-tts-kokoro" class="py-2 text-xs font-semibold rounded-md bg-white text-slate-900 border border-slate-250 shadow-sm">
+                                Offline Kokoro
+                            </button>
+                            <button onclick="selectTtsEngine('custom', 'edge')" id="custom-tts-edge" class="py-2 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-800">
+                                Online Edge TTS
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Chọn giọng đọc</label>
+                        <div class="relative">
+                            <select id="custom-voice" class="w-full bg-slate-50 border border-slate-255 rounded-xl px-4 py-2.5 text-slate-900 focus:bg-white focus:border-red-500 focus:ring-1 focus:ring-red-500/20 appearance-none cursor-pointer text-sm">
+                                <!-- loaded dynamically -->
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Tốc độ giọng đọc</label>
+                            <span id="custom-tts-speed-val" class="text-sm font-bold text-red-600">1.0</span>
+                        </div>
+                        <input type="range" id="custom-tts-speed" min="0.5" max="2.0" value="1.0" step="0.1" oninput="document.getElementById('custom-tts-speed-val').innerText = this.value" class="w-full accent-red-600">
+                    </div>
+
+                    <button onclick="playTtsPreview('custom')" class="w-full bg-slate-100 hover:bg-slate-200 border border-slate-250 text-slate-700 font-semibold py-2 px-4 rounded-xl text-sm transition-all duration-200 flex items-center justify-center space-x-2">
+                        <span>🔊</span> <span>Nghe thử giọng đọc</span>
+                    </button>
+                    
+                    <div id="custom-tts-preview-audio-container" class="hidden">
+                        <audio id="custom-tts-preview-audio" controls class="w-full mt-2 h-8"></audio>
+                    </div>
+
+                    <hr class="border-slate-200">
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Chọn mô hình phân tích AI VLM</label>
+                        <div class="relative">
+                            <select id="custom-vlm" class="w-full bg-slate-50 border border-slate-255 rounded-xl px-4 py-2.5 text-slate-900 focus:bg-white focus:border-red-500 focus:ring-1 focus:ring-red-500/20 appearance-none cursor-pointer text-sm">
+                                <!-- loaded dynamically -->
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500">
+                                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-1.5">Mô hình Gemini VLM sẽ tự động nhận diện nội dung từ các ảnh/video bạn đã tải lên.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Generation progress & player (4 cols) -->
+            <div class="lg:col-span-4 flex flex-col space-y-6">
+                <div class="glass-panel p-6 rounded-2xl space-y-6">
+                    <h2 class="text-lg font-lexend font-semibold text-slate-800 flex items-center space-x-2">
+                        <span class="text-red-500">🎬</span> <span>Xuất Video thành phẩm</span>
+                    </h2>
+
+                    <button onclick="startVideoGeneration('custom')" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 px-6 rounded-xl text-base tracking-wide shadow-lg shadow-red-600/20 transition-all duration-200 flex items-center justify-center space-x-2">
+                        <span>🚀</span> <span>Bắt đầu sản xuất Video</span>
+                    </button>
+
+                    <!-- Progress tracking -->
+                    <div id="custom-progress-container" class="space-y-3 hidden">
+                        <div class="flex justify-between items-center text-xs">
+                            <span id="custom-progress-msg" class="text-slate-600 font-medium truncate max-w-[80%]">Đang chuẩn bị...</span>
+                            <span id="custom-progress-pct" class="font-bold text-red-600">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2">
+                            <div id="custom-progress-bar" class="bg-red-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Final video output -->
+                    <div id="custom-video-output" class="space-y-4 hidden">
+                        <h3 class="text-sm font-bold text-slate-500 uppercase tracking-wider">Xem trước Video thành phẩm</h3>
+                        <video id="custom-output-player" controls class="w-full rounded-xl border border-slate-200 shadow-lg"></video>
+                        <a id="custom-download-btn" href="#" download class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-xl text-sm transition-all duration-200 flex items-center justify-center space-x-2 shadow-sm">
+                            <span>📥</span> <span>Tải xuống Video thành phẩm</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ==================================================================== -->
+        <!-- TAB: CÀI ĐẶT HỆ THỐNG -->
+        <!-- ==================================================================== -->
+        <div id="panel-settings" class="max-w-3xl mx-auto w-full glass-panel p-8 rounded-3xl space-y-6 hidden">
+            <h2 class="text-2xl font-lexend font-bold text-slate-900 flex items-center space-x-3 pb-4 border-b border-slate-200">
+                <span class="text-red-500">🛠️</span> <span>Cấu hình trạng thái hệ thống cục bộ</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Gemini settings -->
+                <div class="space-y-4">
+                    <h3 class="text-base font-bold text-red-600 uppercase tracking-wider">🤖 Google Gemini API (.env)</h3>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-800">
+                        <p><strong class="text-slate-500">Script API Key:</strong> <span id="settings-script-key" class="font-medium">Checking...</span></p>
+                        <p><strong class="text-slate-500">Image API Key:</strong> <span id="settings-image-key" class="font-medium">Checking...</span></p>
+                        <p><strong class="text-slate-500">Mô hình Script:</strong> <code id="settings-script-model" class="bg-slate-200 px-1.5 py-0.5 rounded text-slate-800 text-xs">Checking...</code></p>
+                        <p><strong class="text-slate-500">Mô hình Image:</strong> <code id="settings-image-model" class="bg-slate-200 px-1.5 py-0.5 rounded text-slate-800 text-xs">Checking...</code></p>
+                    </div>
+                </div>
+
+                <!-- Kokoro device settings -->
+                <div class="space-y-4">
+                    <h3 class="text-base font-bold text-red-600 uppercase tracking-wider">🎙️ Thiết bị chạy bộ đọc Kokoro Offline</h3>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Thiết bị hoạt động (Active Device)</label>
+                            <p id="settings-active-device" class="text-sm font-bold text-slate-900">Checking...</p>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Thay đổi thiết bị chạy:</label>
+                            <div class="grid grid-cols-2 gap-2 bg-slate-200 p-1 rounded-lg border border-slate-300">
+                                <button onclick="changeDevice('cuda')" id="device-btn-cuda" class="py-2 text-xs font-semibold rounded-md transition-all">
+                                    NVIDIA GPU (CUDA)
+                                </button>
+                                <button onclick="changeDevice('cpu')" id="device-btn-cpu" class="py-2 text-xs font-semibold rounded-md transition-all">
+                                    CPU Offline
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Dependencies Installer Row -->
+            <div class="pt-6 border-t border-slate-200">
+                <h3 class="text-base font-bold text-red-600 uppercase tracking-wider mb-4 flex items-center space-x-2">
+                    <span>⚙️</span> <span>Quản lý Tài nguyên & Cài đặt tự động (GitHub Friendly)</span>
+                </h3>
+                
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-6">
+                    <!-- GPU info and check button -->
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center p-4 border border-slate-200 bg-white rounded-xl gap-4">
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-1">Kiểm tra CUDA / GPU</h4>
+                            <p class="text-[11px] text-slate-500">Kiểm tra xem hệ điều hành có nhận diện được card đồ họa NVIDIA (CUDA) để tăng tốc không.</p>
+                            <div id="gpu-check-result" class="mt-2 text-xs font-semibold text-slate-600">Trạng thái: Chưa kiểm tra</div>
+                        </div>
+                        <button onclick="checkGpuStatus()" class="bg-slate-900 hover:bg-black text-white font-semibold text-xs py-2 px-4 rounded-lg flex items-center space-x-1.5 shadow-sm shrink-0">
+                            <span>🔍</span> <span>Kiểm tra GPU</span>
+                        </button>
+                    </div>
+
+                    <!-- Asset check and installer cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- ComfyUI card -->
+                        <div class="bg-white border border-slate-200 p-4 rounded-xl flex flex-col justify-between space-y-4">
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-xs font-bold text-slate-800 uppercase">ComfyUI Server</span>
+                                    <span id="status-badge-comfyui" class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-slate-100 text-slate-500">Đang quét...</span>
+                                </div>
+                                <p class="text-[10px] text-slate-400">Thư mục mã nguồn và server vẽ ảnh ComfyUI cục bộ.</p>
+                            </div>
+                            <button id="btn-install-comfyui" onclick="startSystemDownload('comfyui')" class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold text-xs py-2 px-3 rounded-lg flex items-center justify-center space-x-1">
+                                <span>📥</span> <span>Tải ComfyUI (Git clone)</span>
+                            </button>
+                        </div>
+
+                        <!-- Kokoro card -->
+                        <div class="bg-white border border-slate-200 p-4 rounded-xl flex flex-col justify-between space-y-4">
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-xs font-bold text-slate-800 uppercase">Kokoro Offline</span>
+                                    <span id="status-badge-kokoro" class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-slate-100 text-slate-500">Đang quét...</span>
+                                </div>
+                                <p class="text-[10px] text-slate-400">Thư viện sinh giọng đọc Offline + Model weights từ HuggingFace.</p>
+                            </div>
+                            <button id="btn-install-kokoro" onclick="startSystemDownload('kokoro')" class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold text-xs py-2 px-3 rounded-lg flex items-center justify-center space-x-1">
+                                <span>📥</span> <span>Cài đặt Kokoro (pip)</span>
+                            </button>
+                        </div>
+
+                        <!-- Playwright card -->
+                        <div class="bg-white border border-slate-200 p-4 rounded-xl flex flex-col justify-between space-y-4">
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-xs font-bold text-slate-800 uppercase">Playwright Browser</span>
+                                    <span id="status-badge-playwright" class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-slate-100 text-slate-500">Đang quét...</span>
+                                </div>
+                                <p class="text-[10px] text-slate-400">Trình duyệt Chromium của Playwright dùng để chụp ảnh template.</p>
+                            </div>
+                            <button id="btn-install-playwright" onclick="startSystemDownload('playwright')" class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold text-xs py-2 px-3 rounded-lg flex items-center justify-center space-x-1">
+                                <span>📥</span> <span>Tải Chromium Browser</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Progress bar for active downloads -->
+                    <div id="system-download-progress-container" class="hidden p-4 bg-white border border-slate-200 rounded-xl space-y-2">
+                        <div class="flex justify-between items-center text-xs">
+                            <span id="system-download-status-msg" class="font-semibold text-slate-700">Đang tải...</span>
+                            <span id="system-download-pct" class="font-bold text-red-600">0%</span>
+                        </div>
+                        <div class="w-full bg-slate-150 rounded-full h-2 overflow-hidden border border-slate-200">
+                            <div id="system-download-bar" class="bg-red-600 h-full w-0 rounded-full transition-all duration-300"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ComfyUI Settings Row -->
+            <div class="pt-6 border-t border-slate-200">
+                <h3 class="text-base font-bold text-red-600 uppercase tracking-wider mb-4 flex items-center space-x-2">
+                    <span>🎨</span> <span>Cấu hình vẽ ảnh bằng ComfyUI Local (0đ Offline)</span>
+                </h3>
+                <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider">Kích hoạt ComfyUI cục bộ</label>
+                                <p class="text-[11px] text-slate-500">Sử dụng GPU của bạn để vẽ hình ảnh minh họa cho video 0đ thay vì gọi API Online.</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="settings-use-comfyui" onchange="saveComfyuiSettings()" class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-red-600"></div>
+                            </label>
+                        </div>
+                        
+                        <div class="pt-2">
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Đường dẫn ComfyUI URL Server</label>
+                            <input type="text" id="settings-comfyui-url" value="http://127.0.0.1:8188" placeholder="http://127.0.0.1:8188" class="w-full bg-white border border-slate-250 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-red-500 text-slate-900">
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col justify-end space-y-3">
+                        <div id="comfyui-test-status" class="hidden p-3 rounded-lg text-xs font-semibold"></div>
+                        <div class="flex space-x-3">
+                            <button onclick="testComfyuiConnection()" class="flex-1 bg-slate-100 hover:bg-slate-200 border border-slate-250 text-slate-800 font-semibold text-xs py-2.5 px-4 rounded-xl transition-all">
+                                🔌 Kiểm tra kết nối
+                            </button>
+                            <button onclick="saveComfyuiSettings()" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-semibold text-xs py-2.5 px-4 rounded-xl shadow-md transition-all">
+                                💾 Lưu cấu hình
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="mt-auto py-6 border-t border-slate-200 text-center text-xs text-slate-500 font-medium">
+        Sản xuất Video Tự động 0đ © 2026 - Cục bộ Offline 100% bảo mật
+    </footer>
+
+    <!-- Frontend logic script -->
+    <script>
+        // State variables
+        const API_URL = "";
+        let currentTab = "local-create";
+        
+        let ttsEngines = { local: "kokoro", custom: "kokoro", info: "kokoro" };
+        let selectedTemplates = { local: "", custom: "" };
+        let activeTemplateTab = { local: "1080x1920", custom: "1080x1920" };
+        
+        let localVoices = [];
+        let edgeVoices = [];
+        let templatesData = {};
+        
+        let manualScenes = [
+            { narration: "Chào mừng bạn đến với video đầu tiên được tạo cục bộ.", image_prompt: "A beautiful futuristic city with flying cars, digital art", image_file: null }
+        ];
+        let infographicScenes = [];
+        let uploadedCustomAssets = []; // List of filenames on backend
+
+        // Initialize App
+        window.addEventListener("DOMContentLoaded", async () => {
+            await fetchConfigData();
+            renderManualScenes();
+            initDragAndDrop();
+        });
+
+        // Switch panels/tabs
+        function switchTab(tabId) {
+            currentTab = tabId;
+            const tabs = ["local-create", "custom-assets", "settings"];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const panel = document.getElementById(`panel-${t}`);
+                if (t === tabId) {
+                    btn.className = "px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 bg-red-600 text-white shadow-lg shadow-red-600/10";
+                    panel.classList.remove("hidden");
+                } else {
+                    btn.className = "px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 text-slate-600 hover:text-slate-900";
+                    panel.classList.add("hidden");
+                }
+            });
+            if (tabId === "settings") {
+                fetchSettings();
+                fetchComfyuiSettings();
+                checkSystemAssets();
+            }
+        }
+
+        // Toggle script input mode and adjust active button styles
+        function changeScriptModeInput(mode) {
+            const btnAuto = document.getElementById("btn-mode-auto");
+            const btnManual = document.getElementById("btn-mode-manual");
+
+            if (mode === "Auto") {
+                btnAuto.className = "px-4 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 border border-slate-250 shadow-sm transition-all duration-150";
+                btnManual.className = "px-4 py-1.5 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition-all duration-150";
+                document.getElementById("local-mode-auto").classList.remove("hidden");
+                document.getElementById("local-mode-manual").classList.add("hidden");
+            } else {
+                btnManual.className = "px-4 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 border border-slate-250 shadow-sm transition-all duration-150";
+                btnAuto.className = "px-4 py-1.5 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition-all duration-150";
+                document.getElementById("local-mode-auto").classList.add("hidden");
+                document.getElementById("local-mode-manual").classList.remove("hidden");
+            }
+        }
+
+        // Toggle BGM Volume slider display
+        function toggleBgmVolume(tabKey) {
+            const selectEl = document.getElementById(`${tabKey}-bgm`);
+            const containerEl = document.getElementById(`${tabKey}-bgm-volume-container`);
+            if (!selectEl || !containerEl) return;
+            if (selectEl.value === "" || selectEl.value.includes("Không dùng")) {
+                containerEl.classList.add("hidden");
+            } else {
+                containerEl.classList.remove("hidden");
+            }
+        }
+
+        // Fetch configurations, templates, bgm, voices
+        async function fetchConfigData() {
+            try {
+                // Templates
+                const tplRes = await fetch(`${API_URL}/api/templates`);
+                templatesData = await tplRes.json();
+                
+                // Select default template paths
+                selectedTemplates.local = templatesData["1080x1920"]?.[0]?.template_path || "";
+                selectedTemplates.custom = templatesData["1080x1920"]?.[0]?.template_path || "";
+                
+                renderTemplates("local");
+                renderTemplates("custom");
+
+                // BGM
+                const bgmRes = await fetch(`${API_URL}/api/bgm`);
+                const bgmList = await bgmRes.json();
+                populateBgmOptions("local", bgmList);
+                populateBgmOptions("custom", bgmList);
+                populateBgmOptions("info", bgmList);
+
+                // Voices
+                const voiceRes = await fetch(`${API_URL}/api/voices`);
+                const voices = await voiceRes.json();
+                localVoices = voices.kokoro;
+                edgeVoices = voices.edge;
+                populateVoices("local");
+                populateVoices("custom");
+                populateVoices("info");
+
+                // VLM models
+                const vlmRes = await fetch(`${API_URL}/api/vlm-models`);
+                const vlms = await vlmRes.json();
+                const vlmSelect = document.getElementById("custom-vlm");
+                vlmSelect.innerHTML = "";
+                vlms.forEach(v => {
+                    vlmSelect.innerHTML += `<option value="${v.id}">${v.name}</option>`;
+                });
+
+            } catch (err) {
+                console.error("Error fetching configurations:", err);
+            }
+        }
+
+        // Fetch local settings details
+        async function fetchSettings() {
+            try {
+                const res = await fetch(`${API_URL}/api/settings`);
+                const data = await res.json();
+                
+                document.getElementById("settings-script-key").innerText = data.script_api_key;
+                document.getElementById("settings-image-key").innerText = data.image_api_key;
+                document.getElementById("settings-script-model").innerText = data.script_model;
+                document.getElementById("settings-image-model").innerText = data.image_model;
+                document.getElementById("settings-active-device").innerText = data.active_device;
+                
+                updateDeviceButtonStyles(data.kokoro_device);
+            } catch (err) {
+                console.error("Error getting settings:", err);
+            }
+        }
+
+        function updateDeviceButtonStyles(activeDevice) {
+            const cudaBtn = document.getElementById("device-btn-cuda");
+            const cpuBtn = document.getElementById("device-btn-cpu");
+            if (activeDevice === "cuda") {
+                cudaBtn.className = "py-2 text-xs font-semibold rounded-md bg-red-600 text-white border border-red-500 shadow-md";
+                cpuBtn.className = "py-2 text-xs font-semibold rounded-md text-slate-500 bg-slate-200 border border-slate-300";
+            } else {
+                cpuBtn.className = "py-2 text-xs font-semibold rounded-md bg-red-600 text-white border border-red-500 shadow-md";
+                cudaBtn.className = "py-2 text-xs font-semibold rounded-md text-slate-500 bg-slate-200 border border-slate-300";
+            }
+        }
+
+        async function changeDevice(device) {
+            try {
+                await fetch(`${API_URL}/api/settings/device`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ device })
+                });
+                alert("Đã cập nhật thiết bị thành công! Máy chủ đang khởi tạo thiết bị mới.");
+                fetchSettings();
+            } catch (err) {
+                alert("Thay đổi thiết bị thất bại: " + err);
+            }
+        }
+
+        async function fetchComfyuiSettings() {
+            try {
+                const res = await fetch(`${API_URL}/api/comfyui/settings`);
+                const data = await res.json();
+                document.getElementById("settings-use-comfyui").checked = data.use_local_comfyui;
+                document.getElementById("settings-comfyui-url").value = data.comfyui_url;
+            } catch (err) {
+                console.error("Error getting ComfyUI settings:", err);
+            }
+        }
+
+        async function checkGpuStatus() {
+            const resultEl = document.getElementById("gpu-check-result");
+            resultEl.innerText = "⏳ Đang kiểm tra...";
+            resultEl.className = "mt-2 text-xs font-semibold text-slate-500";
+            
+            try {
+                const res = await fetch(`${API_URL}/api/system/check-gpu`);
+                const data = await res.json();
+                if (data.cuda_available) {
+                    resultEl.innerHTML = `🟢 CUDA Sẵn sàng! Thiết bị: <span class="text-green-600 font-bold">${data.device_name}</span> (Số lượng: ${data.device_count})`;
+                    resultEl.className = "mt-2 text-xs font-semibold text-slate-800";
+                } else {
+                    resultEl.innerHTML = `🟡 Không tìm thấy GPU NVIDIA CUDA (Chỉ có CPU). Hệ thống sẽ chạy chậm hơn ở chế độ Offline.`;
+                    resultEl.className = "mt-2 text-xs font-semibold text-amber-605";
+                }
+            } catch (err) {
+                resultEl.innerText = `🔴 Lỗi kiểm tra GPU: ${err.message}`;
+                resultEl.className = "mt-2 text-xs font-semibold text-red-650";
+            }
+        }
+
+        async function checkSystemAssets() {
+            try {
+                const res = await fetch(`${API_URL}/api/system/check-assets`);
+                const data = await res.json();
+                
+                // Check if ComfyUI is running
+                let comfyuiRunning = false;
+                try {
+                    const comfyRunRes = await fetch(`${API_URL}/api/system/check-comfyui-running`);
+                    const comfyRunData = await comfyRunRes.json();
+                    comfyuiRunning = comfyRunData.running;
+                } catch (e) {
+                    console.error("Lỗi check ComfyUI running:", e);
+                }
+                
+                // ComfyUI badge & button
+                const comfyBadge = document.getElementById("status-badge-comfyui");
+                const comfyBtn = document.getElementById("btn-install-comfyui");
+                if (data.comfyui) {
+                    if (comfyuiRunning) {
+                        comfyBadge.innerText = "Đang hoạt động";
+                        comfyBadge.className = "text-[10px] px-2 py-0.5 rounded-full font-bold bg-green-100 text-green-700 border border-green-200";
+                        comfyBtn.disabled = false;
+                        comfyBtn.className = "w-full bg-slate-900 hover:bg-black text-white font-semibold text-xs py-2 px-3 rounded-lg flex items-center justify-center space-x-1 shadow-sm";
+                        comfyBtn.innerHTML = `<span>🌐</span> <span>Mở ComfyUI Web (8188)</span>`;
+                        comfyBtn.onclick = () => window.open("http://127.0.0.1:8188", "_blank");
+                    } else {
+                        comfyBadge.innerText = "Đã có sẵn (Tắt)";
+                        comfyBadge.className = "text-[10px] px-2 py-0.5 rounded-full font-bold bg-blue-100 text-blue-700 border border-blue-200";
+                        comfyBtn.disabled = false;
+                        comfyBtn.className = "w-full bg-green-600 hover:bg-green-700 text-white font-semibold text-xs py-2 px-3 rounded-lg flex items-center justify-center space-x-1 shadow-sm";
+                        comfyBtn.innerHTML = `<span>🔌</span> <span>Khởi động ComfyUI</span>`;
+                        comfyBtn.onclick = () => bootComfyuiLocal();
+                    }
+                } else {
+                    comfyBadge.innerText = "Chưa cài";
+                    comfyBadge.className = "text-[10px] px-2 py-0.5 rounded-full font-bold bg-red-100 text-red-700 border border-red-200";
+                    comfyBtn.disabled = false;
+                    comfyBtn.className = "w-full bg-red-600 hover:bg-red-700 text-white font-semibold text-xs py-2 px-3 rounded-lg flex items-center justify-center space-x-1 shadow-sm";
+                    comfyBtn.innerHTML = `<span>📥</span> <span>Tải ComfyUI (Git clone)</span>`;
+                    comfyBtn.onclick = () => startSystemDownload('comfyui');
+                }
+
+                // Kokoro badge & button
+                const kokoroBadge = document.getElementById("status-badge-kokoro");
+                const kokoroBtn = document.getElementById("btn-install-kokoro");
+                if (data.kokoro) {
+                    kokoroBadge.innerText = "Đã có sẵn";
+                    kokoroBadge.className = "text-[10px] px-2 py-0.5 rounded-full font-bold bg-green-100 text-green-700 border border-green-200";
+                    kokoroBtn.disabled = true;
+                    kokoroBtn.className = "w-full bg-slate-100 text-slate-400 font-semibold text-xs py-2 px-3 rounded-lg flex items-center justify-center space-x-1 cursor-not-allowed";
+                    kokoroBtn.innerHTML = `<span>✅</span> <span>Đã cài đặt Kokoro</span>`;
+                } else {
+                    kokoroBadge.innerText = "Chưa cài";
+                    kokoroBadge.className = "text-[10px] px-2 py-0.5 rounded-full font-bold bg-red-100 text-red-700 border border-red-200";
+                    kokoroBtn.disabled = false;
+                    kokoroBtn.className = "w-full bg-red-600 hover:bg-red-700 text-white font-semibold text-xs py-2 px-3 rounded-lg flex items-center justify-center space-x-1 shadow-sm";
+                    kokoroBtn.innerHTML = `<span>📥</span> <span>Cài đặt Kokoro (pip)</span>`;
+                }
+
+                // Playwright badge & button
+                const playwrightBadge = document.getElementById("status-badge-playwright");
+                const playwrightBtn = document.getElementById("btn-install-playwright");
+                if (data.playwright) {
+                    playwrightBadge.innerText = "Đã có sẵn";
+                    playwrightBadge.className = "text-[10px] px-2 py-0.5 rounded-full font-bold bg-green-100 text-green-700 border border-green-200";
+                    playwrightBtn.disabled = true;
+                    playwrightBtn.className = "w-full bg-slate-100 text-slate-400 font-semibold text-xs py-2 px-3 rounded-lg flex items-center justify-center space-x-1 cursor-not-allowed";
+                    playwrightBtn.innerHTML = `<span>✅</span> <span>Đã cài đặt Chromium</span>`;
+                } else {
+                    playwrightBadge.innerText = "Chưa cài";
+                    playwrightBadge.className = "text-[10px] px-2 py-0.5 rounded-full font-bold bg-red-100 text-red-700 border border-red-200";
+                    playwrightBtn.disabled = false;
+                    playwrightBtn.className = "w-full bg-red-600 hover:bg-red-700 text-white font-semibold text-xs py-2 px-3 rounded-lg flex items-center justify-center space-x-1 shadow-sm";
+                    playwrightBtn.innerHTML = `<span>📥</span> <span>Tải Chromium Browser</span>`;
+                }
+            } catch (err) {
+                console.error("Error checking system assets:", err);
+            }
+        }
+
+        async function bootComfyuiLocal() {
+            try {
+                const res = await fetch(`${API_URL}/api/system/start-comfyui`, { method: "POST" });
+                const data = await res.json();
+                alert(data.message);
+                // Wait 3 seconds and refresh status
+                setTimeout(checkSystemAssets, 3000);
+            } catch (err) {
+                alert("Lỗi khởi động ComfyUI: " + err.message);
+            }
+        }
+
+        async function startSystemDownload(type) {
+            const confirmMsg = `Bạn có chắc chắn muốn tải/cài đặt ${type}? Quá trình này sẽ chạy ngầm và có thể mất vài phút.`;
+            if (!confirm(confirmMsg)) return;
+
+            const progressContainer = document.getElementById("system-download-progress-container");
+            const statusMsg = document.getElementById("system-download-status-msg");
+            const pctText = document.getElementById("system-download-pct");
+            const progressBar = document.getElementById("system-download-bar");
+
+            progressContainer.classList.remove("hidden");
+            statusMsg.innerText = `Đang bắt đầu yêu cầu cài đặt ${type}...`;
+            pctText.innerText = "0%";
+            progressBar.style.width = "0%";
+
+            try {
+                const res = await fetch(`${API_URL}/api/system/download/${type}`, { method: "POST" });
+                const data = await res.json();
+                const taskId = data.task_id;
+
+                // Disable the trigger button
+                const btn = document.getElementById(`btn-install-${type}`);
+                if (btn) btn.disabled = true;
+
+                // Start polling
+                const interval = setInterval(async () => {
+                    try {
+                        const progressRes = await fetch(`${API_URL}/api/progress/${taskId}`);
+                        const progressData = await progressRes.json();
+
+                        const pct = Math.round(progressData.progress * 100);
+                        progressBar.style.width = `${pct}%`;
+                        pctText.innerText = `${pct}%`;
+                        statusMsg.innerText = progressData.message;
+
+                        if (progressData.completed) {
+                            clearInterval(interval);
+                            checkSystemAssets(); // Refresh statuses
+                            if (progressData.error) {
+                                alert(`Cài đặt ${type} thất bại: ${progressData.error}`);
+                            } else {
+                                alert(`Cài đặt ${type} hoàn tất thành công!`);
+                                progressContainer.classList.add("hidden");
+                            }
+                        }
+                    } catch (pollErr) {
+                        clearInterval(interval);
+                        console.error("Lỗi khi kiểm tra tiến trình tải:", pollErr);
+                        statusMsg.innerText = "🔴 Lỗi kết nối tiến trình.";
+                    }
+                }, 1500);
+
+            } catch (err) {
+                alert(`Không thể bắt đầu yêu cầu tải: ${err.message}`);
+                progressContainer.classList.add("hidden");
+            }
+        }
+
+        async function saveComfyuiSettings() {
+            const useComfyui = document.getElementById("settings-use-comfyui").checked;
+            const comfyuiUrl = document.getElementById("settings-comfyui-url").value.trim();
+            
+            try {
+                await fetch(`${API_URL}/api/comfyui/settings`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        use_local_comfyui: useComfyui,
+                        comfyui_url: comfyuiUrl
+                    })
+                });
+                const statusEl = document.getElementById("comfyui-test-status");
+                statusEl.className = "p-3 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 block";
+                statusEl.innerText = "✅ Đã lưu cấu hình thành công!";
+                setTimeout(() => statusEl.classList.add("hidden"), 3000);
+            } catch (err) {
+                alert("Lưu cấu hình thất bại: " + err);
+            }
+        }
+
+        async function testComfyuiConnection() {
+            const url = document.getElementById("settings-comfyui-url").value.trim();
+            const statusEl = document.getElementById("comfyui-test-status");
+            
+            statusEl.className = "p-3 rounded-lg text-xs font-semibold bg-slate-50 text-slate-800 border border-slate-200 block";
+            statusEl.innerText = "⏳ Đang kết nối thử...";
+            
+            try {
+                const res = await fetch(`${API_URL}/api/comfyui/test`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ url })
+                });
+                const data = await res.json();
+                if (data.connected) {
+                    statusEl.className = "p-3 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 block";
+                    statusEl.innerText = `🟢 ${data.message}`;
+                } else {
+                    statusEl.className = "p-3 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 block";
+                    statusEl.innerText = `🟡 ${data.message}`;
+                }
+            } catch (err) {
+                statusEl.className = "p-3 rounded-lg text-xs font-semibold bg-red-50 text-red-800 border border-red-200 block";
+                statusEl.innerText = `🔴 Lỗi kết nối: ${err.message}`;
+            }
+        }
+
+        // BGM Populate helper
+        function populateBgmOptions(tabKey, bgmList) {
+            const selectEl = document.getElementById(`${tabKey}-bgm`);
+            if (!selectEl) return;
+            selectEl.innerHTML = `<option value="">🔇 Không dùng nhạc nền</option>`;
+            bgmList.forEach(bgm => {
+                selectEl.innerHTML += `<option value="${bgm}">${bgm.replace(/\.[^/.]+$/, "")}</option>`;
+            });
+        }
+
+        // Voices Populate helper
+        function populateVoices(tabKey) {
+            const selectEl = document.getElementById(`${tabKey}-voice`);
+            if (!selectEl) return;
+            selectEl.innerHTML = "";
+            const activeList = ttsEngines[tabKey] === "kokoro" ? localVoices : edgeVoices;
+            activeList.forEach(v => {
+                selectEl.innerHTML += `<option value="${v.id}">${v.name}</option>`;
+            });
+        }
+
+        // Select TTS Engine toggle
+        function selectTtsEngine(tabKey, engine) {
+            ttsEngines[tabKey] = engine;
+            const kBtn = document.getElementById(`${tabKey}-tts-kokoro`);
+            const eBtn = document.getElementById(`${tabKey}-tts-edge`);
+            if (engine === "kokoro") {
+                kBtn.className = "py-2 text-xs font-semibold rounded-md bg-white text-slate-900 border border-slate-250 shadow-sm";
+                eBtn.className = "py-2 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-800";
+            } else {
+                eBtn.className = "py-2 text-xs font-semibold rounded-md bg-white text-slate-900 border border-slate-255 shadow-sm";
+                kBtn.className = "py-2 text-xs font-semibold rounded-md text-slate-500 hover:text-slate-800";
+            }
+            populateVoices(tabKey);
+            if (tabKey === "local") {
+                renderManualScenes();
+            }
+        }
+
+        // Play short voice synthesis preview
+        async function playTtsPreview(tabKey) {
+            const voice = document.getElementById(`${tabKey}-voice`).value;
+            const speed = parseFloat(document.getElementById(`${tabKey}-tts-speed`).value);
+            const engine = ttsEngines[tabKey];
+
+            const previewContainer = document.getElementById(`${tabKey}-tts-preview-audio-container`);
+            const audioEl = document.getElementById(`${tabKey}-tts-preview-audio`);
+
+            try {
+                const res = await fetch(`${API_URL}/api/tts/preview`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ tts_engine: engine, voice_id: voice, tts_speed: speed })
+                });
+                const data = await res.json();
+                if (res.status !== 200) throw new Error(data.detail);
+                
+                audioEl.src = data.audio_url;
+                previewContainer.classList.remove("hidden");
+                audioEl.play();
+            } catch (err) {
+                alert("Nghe thử lỗi: " + err.message);
+            }
+        }
+
+        // Switch template size sub-tabs
+        function switchTemplateTab(tabKey, orientKey) {
+            activeTemplateTab[tabKey] = orientKey;
+            const oSizes = ["1080x1920", "1920x1080", "1080x1080"];
+            oSizes.forEach(sz => {
+                const tabBtn = document.getElementById(`${tabKey}-tpl-tab-${sz}`);
+                if (sz === orientKey) {
+                    tabBtn.className = "px-4 py-2 text-sm font-semibold border-b-2 border-red-500 text-red-500";
+                } else {
+                    tabBtn.className = "px-4 py-2 text-sm font-semibold text-slate-500 hover:text-slate-800";
+                }
+            });
+            renderTemplates(tabKey);
+        }
+
+        // Render mockup gallery grid cards
+        function renderTemplates(tabKey) {
+            const galleryEl = document.getElementById(`${tabKey}-template-gallery`);
+            galleryEl.innerHTML = "";
+            const size = activeTemplateTab[tabKey];
+            const list = templatesData[size] || [];
+            
+            if (list.length === 0) {
+                galleryEl.innerHTML = `<div class="col-span-4 text-xs text-slate-400 italic p-4 text-center">Không có template cho cỡ này.</div>`;
+                return;
+            }
+
+            // Determine appropriate aspect ratio classes based on orientation size
+            let aspectClass = "aspect-square"; // 1:1
+            if (size === "1080x1920") {
+                aspectClass = "aspect-[9/16]";
+            } else if (size === "1920x1080") {
+                aspectClass = "aspect-[16/9]";
+            }
+
+            list.forEach(tpl => {
+                const isSelected = selectedTemplates[tabKey] === tpl.template_path;
+                const cardClass = isSelected ? "bg-white p-2.5 rounded-xl border border-red-500 glow-active cursor-pointer" : "bg-white p-2.5 rounded-xl border border-slate-200 hover:border-slate-350 shadow-sm cursor-pointer";
+                const selectBtn = isSelected ? `<button class="w-full mt-2 text-[10px] bg-red-600 text-white font-bold py-1 rounded-md">✅ ĐANG CHỌN</button>` : `<button onclick="selectTemplate('${tabKey}', '${tpl.template_path}')" class="w-full mt-2 text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 py-1 rounded-md">Chọn</button>`;
+                
+                // Construct mockup screenshot preview path
+                const previewImgPath = `/docs/images/${tpl.template_path.replace('.html', '.jpg')}`;
+                
+                galleryEl.innerHTML += `
+                    <div class="${cardClass}" onclick="selectTemplate('${tabKey}', '${tpl.template_path}')">
+                        <div class="w-full ${aspectClass} overflow-hidden rounded-lg border border-slate-100 bg-slate-100 flex items-center justify-center">
+                            <img src="${previewImgPath}" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/100x160?text=Mockup'">
+                        </div>
+                        <div class="mt-1 text-[11px] font-bold text-center text-slate-700 truncate">${tpl.name}</div>
+                        ${selectBtn}
+                    </div>
+                `;
+            });
+        }
+
+        function selectTemplate(tabKey, path) {
+            selectedTemplates[tabKey] = path;
+            renderTemplates(tabKey);
+        }
+
+        // Document parsing and import functions
+        async function importDocxFile(input) {
+            if (!input.files || input.files.length === 0) return;
+            const file = input.files[0];
+            const formData = new FormData();
+            formData.append("file", file);
+            
+            const statusEl = document.getElementById("docx-import-status");
+            statusEl.innerText = "⏳ Đang đọc tệp...";
+            
+            try {
+                const res = await fetch(`${API_URL}/api/parse-document`, {
+                    method: "POST",
+                    body: formData
+                });
+                const data = await res.json();
+                if (res.status !== 200) throw new Error(data.detail);
+                
+                document.getElementById("imported-raw-text").value = data.text;
+                document.getElementById("imported-text-container").classList.remove("hidden");
+                statusEl.innerText = `📄 ${file.name}`;
+            } catch (err) {
+                alert("Đọc tệp lỗi: " + err.message);
+                statusEl.innerText = "❌ Lỗi đọc tệp";
+            }
+        }
+
+        function toggleCharactersInput() {
+            const style = document.getElementById("local-script-style").value;
+            const container = document.getElementById("character-config-container");
+            if (style.includes("Hội thoại") || style.includes("Podcast")) {
+                container.classList.remove("hidden");
+            } else {
+                container.classList.add("hidden");
+            }
+        }
+
+        // Render Local manual script scenes editor
+        function renderManualScenes() {
+            const container = document.getElementById("manual-scenes-container");
+            container.innerHTML = "";
+            
+            const activeVoices = ttsEngines.local === "kokoro" ? localVoices : edgeVoices;
+            
+            manualScenes.forEach((scene, index) => {
+                const imgUploadHtml = scene.image_file ? 
+                    `<div class="flex items-center space-x-2 border border-slate-200 bg-slate-50 p-2 rounded-lg">
+                        <span class="text-[10px] text-slate-500 truncate max-w-[120px] font-medium">${scene.image_file}</span>
+                        <button onclick="removeSceneImage(${index})" class="text-red-600 hover:text-red-500 text-xs font-semibold">Xóa ảnh</button>
+                     </div>` : 
+                    `<input type="file" id="scene-img-${index}" onchange="uploadSceneImage(${index}, this)" class="hidden">
+                     <button onclick="document.getElementById('scene-img-${index}').click()" class="text-xs bg-slate-100 hover:bg-slate-200 border border-slate-250 text-slate-700 py-1 px-2.5 rounded-lg flex items-center space-x-1 font-semibold">
+                        <span>📷</span> <span>Ảnh tự chọn</span>
+                     </button>`;
+
+                let voiceOptionsHtml = `<option value="">🎙️ Theo giọng đọc chung</option>`;
+                activeVoices.forEach(v => {
+                    const selected = scene.voice_id === v.id ? "selected" : "";
+                    voiceOptionsHtml += `<option value="${v.id}" ${selected}>${v.name}</option>`;
+                });
+
+                const durVal = scene.duration ? scene.duration : "";
+
+                container.innerHTML += `
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 relative group shadow-sm space-y-3">
+                        <div class="absolute top-2 right-2 hidden group-hover:block">
+                            <button onclick="deleteManualScene(${index})" class="text-slate-400 hover:text-red-600 text-xs font-semibold">🗑️ Xóa cảnh</button>
+                        </div>
+                        <h4 class="text-xs font-bold text-red-600 uppercase tracking-wider">Phân cảnh ${index + 1}</h4>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Lời thoại thuyết minh (Tiếng Việt)</label>
+                                <textarea onchange="updateSceneData(${index}, 'narration', this.value)" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs focus:outline-none focus:bg-white focus:border-red-500 text-slate-900">${scene.narration}</textarea>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Mô tả hình ảnh (Tiếng Anh)</label>
+                                <textarea onchange="updateSceneData(${index}, 'image_prompt', this.value)" rows="2" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs focus:outline-none focus:bg-white focus:border-red-500 text-slate-900">${scene.image_prompt}</textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2 border-t border-slate-100 items-center">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Giọng đọc riêng cảnh này</label>
+                                <div class="relative">
+                                    <select onchange="updateSceneData(${index}, 'voice_id', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:bg-white focus:border-red-500 appearance-none cursor-pointer">
+                                        ${voiceOptionsHtml}
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
+                                        <svg class="fill-current h-3 w-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Thời lượng tối thiểu (Giây)</label>
+                                <input type="number" min="0" max="60" step="0.5" value="${durVal}" placeholder="Mặc định theo giọng" onchange="updateSceneData(${index}, 'duration', this.value ? parseFloat(this.value) : null)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:bg-white focus:border-red-500">
+                            </div>
+                            
+                            <div class="flex items-end justify-start pt-2">
+                                ${imgUploadHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function updateSceneData(index, field, value) {
+            manualScenes[index][field] = value;
+        }
+
+        function addManualScene() {
+            manualScenes.push({ narration: "", image_prompt: "", image_file: null, voice_id: "", duration: null });
+            renderManualScenes();
+        }
+
+        function deleteManualScene(index) {
+            if (manualScenes.length <= 1) return;
+            manualScenes.splice(index, 1);
+            renderManualScenes();
+        }
+
+        async function uploadSceneImage(index, input) {
+            if (!input.files || input.files.length === 0) return;
+            const file = input.files[0];
+            const formData = new FormData();
+            formData.append("file", file);
+            
+            try {
+                const res = await fetch(`${API_URL}/api/upload`, {
+                    method: "POST",
+                    body: formData
+                });
+                const data = await res.json();
+                manualScenes[index]["image_file"] = data.filename;
+                renderManualScenes();
+            } catch (err) {
+                alert("Upload ảnh lỗi: " + err);
+            }
+        }
+
+        function removeSceneImage(index) {
+            manualScenes[index]["image_file"] = null;
+            renderManualScenes();
+        }
+
+        // Call Gemini to auto generate local script scenes
+        async function autoGenerateLocalScript() {
+            const topic = document.getElementById("local-topic").value;
+            const count = parseInt(document.getElementById("local-scene-count").value);
+            
+            const style = document.getElementById("local-script-style").value;
+            const tone = document.getElementById("local-script-tone").value;
+            const charDetails = document.getElementById("local-characters").value;
+            const customPrompt = document.getElementById("local-custom-prompt").value;
+            const importedText = document.getElementById("imported-raw-text").value;
+            const sceneDuration = null;
+            
+            const activeVoices = ttsEngines.local === "kokoro" ? localVoices : edgeVoices;
+            const voiceOptions = activeVoices.map(v => v.id);
+            
+            if (!topic.trim() && !importedText.trim()) {
+                alert("Vui lòng nhập chủ đề video hoặc tải tệp kịch bản!");
+                return;
+            }
+
+            const btn = document.querySelector("#local-mode-auto button");
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span>⏳</span> <span>AI đang sinh kịch bản...</span>`;
+
+            try {
+                const res = await fetch(`${API_URL}/api/generate/local-script`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        topic,
+                        scene_count: count,
+                        style,
+                        tone,
+                        character_details: charDetails,
+                        custom_prompt: customPrompt,
+                        voice_options: voiceOptions,
+                        imported_text: importedText,
+                        scene_duration: sceneDuration
+                    })
+                });
+                const data = await res.json();
+                if (res.status !== 200) throw new Error(data.detail);
+                
+                manualScenes = data;
+                renderManualScenes();
+                changeScriptModeInput("Manual");
+                
+            } catch (err) {
+                alert("Sinh kịch bản lỗi: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        }
+
+        // ====================================================================
+        // INFOGRAPHIC VIDEO LOGIC (TAB 3)
+        // ====================================================================
+        function changeInfoScriptModeInput(mode) {
+            const btnAuto = document.getElementById("btn-info-mode-auto");
+            const btnManual = document.getElementById("btn-info-mode-manual");
+
+            if (mode === "Auto") {
+                btnAuto.className = "px-4 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 border border-slate-250 shadow-sm transition-all duration-150";
+                btnManual.className = "px-4 py-1.5 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition-all duration-150";
+                document.getElementById("info-mode-auto").classList.remove("hidden");
+                document.getElementById("info-mode-manual").classList.add("hidden");
+            } else {
+                btnManual.className = "px-4 py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 border border-slate-250 shadow-sm transition-all duration-150";
+                btnAuto.className = "px-4 py-1.5 text-xs font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition-all duration-150";
+                document.getElementById("info-mode-auto").classList.add("hidden");
+                document.getElementById("info-mode-manual").classList.remove("hidden");
+            }
+        }
+
+        async function importInfoDocxFile(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const statusEl = document.getElementById("docx-import-info-status");
+            statusEl.innerText = "⏳ Đang tải...";
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            try {
+                const res = await fetch(`${API_URL}/api/import-document`, {
+                    method: "POST",
+                    body: formData
+                });
+                const data = await res.json();
+                if (res.status !== 200) throw new Error(data.detail);
+                
+                document.getElementById("imported-info-raw-text").value = data.text;
+                document.getElementById("imported-info-text-container").classList.remove("hidden");
+                statusEl.innerHTML = `✅ <span class="text-green-600">${file.name}</span>`;
+            } catch (err) {
+                alert("Lỗi nhập tài liệu: " + err.message);
+                statusEl.innerText = "❌ Lỗi tải tệp";
+            }
+        }
+
+        async function autoGenerateInfoScript() {
+            const topic = document.getElementById("info-topic").value;
+            const count = parseInt(document.getElementById("info-scene-count").value);
+            const customPrompt = document.getElementById("info-custom-prompt").value;
+            const importedText = document.getElementById("imported-info-raw-text").value;
+
+            if (!topic.trim() && !importedText.trim()) {
+                alert("Vui lòng nhập chủ đề video hoặc tải tệp kịch bản!");
+                return;
+            }
+
+            const btn = document.querySelector("#info-mode-auto button.bg-indigo-600");
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<span>⏳</span> <span>AI đang sinh kịch bản đồ họa...</span>`;
+
+            try {
+                const res = await fetch(`${API_URL}/api/generate/infographic-script`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        topic,
+                        scene_count: count,
+                        custom_prompt: customPrompt,
+                        imported_text: importedText
+                    })
+                });
+                const data = await res.json();
+                if (res.status !== 200) throw new Error(data.detail);
+
+                infographicScenes = data;
+                renderInfographicScenes();
+                changeInfoScriptModeInput("Manual");
+
+            } catch (err) {
+                alert("Sinh kịch bản đồ họa lỗi: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+        }
+
+        function renderInfographicScenes() {
+            const container = document.getElementById("info-scenes-container");
+            container.innerHTML = "";
+
+            if (infographicScenes.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">Chưa có phân cảnh nào. Nhấp Thêm phân cảnh hoặc chạy Gemini Auto.</p>`;
+                return;
+            }
+
+            const activeVoices = ttsEngines.info === "kokoro" ? localVoices : edgeVoices;
+
+            infographicScenes.forEach((scene, sIdx) => {
+                let voiceOptionsHtml = `<option value="">🎙️ Theo giọng thuyết minh chung</option>`;
+                activeVoices.forEach(v => {
+                    const selected = scene.voice_id === v.id ? "selected" : "";
+                    voiceOptionsHtml += `<option value="${v.id}" ${selected}>${v.name}</option>`;
+                });
+
+                // Generate elements HTML list
+                let elementsHtml = "";
+                scene.elements.forEach((el, eIdx) => {
+                    elementsHtml += `
+                        <div class="flex items-center space-x-2 border border-slate-100 p-2 rounded-lg bg-slate-50 relative group/el">
+                            <input type="text" id="icon-input-${sIdx}-${eIdx}" value="${el.icon}" placeholder="Icon" onchange="updateInfoElementData(${sIdx}, ${eIdx}, 'icon', this.value)" class="w-16 text-center bg-white border border-slate-200 rounded-md py-1 text-[10px] font-semibold text-slate-700">
+                            <div class="flex-grow space-y-1">
+                                <input type="text" value="${el.label}" placeholder="Tiêu đề thẻ" onchange="updateInfoElementData(${sIdx}, ${eIdx}, 'label', this.value)" class="w-full bg-white border border-slate-200 rounded-md px-2 py-0.5 text-[11px] font-semibold text-slate-900">
+                                <input type="text" value="${el.subtext}" placeholder="Nội dung chi tiết thẻ" onchange="updateInfoElementData(${sIdx}, ${eIdx}, 'subtext', this.value)" class="w-full bg-white border border-slate-200 rounded-md px-2 py-0.5 text-[9px] text-slate-500">
+                            </div>
+                            <button onclick="deleteInfoElement(${sIdx}, ${eIdx})" class="text-slate-400 hover:text-red-500 text-xs font-semibold px-1">🗑️</button>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML += `
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 relative group shadow-sm space-y-3">
+                        <div class="absolute top-2 right-2 hidden group-hover:block">
+                            <button onclick="deleteInfoScene(${sIdx})" class="text-slate-400 hover:text-red-600 text-xs font-semibold">🗑️ Xóa cảnh</button>
+                        </div>
+                        <h4 class="text-xs font-bold text-red-600 uppercase tracking-wider">Phân cảnh ${sIdx + 1}</h4>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-3">
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Tiêu đề phân cảnh</label>
+                                        <input type="text" value="${scene.title}" onchange="updateInfoSceneData(${sIdx}, 'title', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs text-slate-900 focus:bg-white focus:border-red-500 font-semibold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Highlight từ khóa</label>
+                                        <input type="text" value="${scene.highlighted_word}" onchange="updateInfoSceneData(${sIdx}, 'highlighted_word', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs text-slate-900 focus:bg-white focus:border-red-500">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Giọng đọc riêng</label>
+                                        <div class="relative">
+                                            <select onchange="updateInfoSceneData(${sIdx}, 'voice_id', this.value)" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 focus:bg-white focus:border-red-500 appearance-none cursor-pointer">
+                                                ${voiceOptionsHtml}
+                                            </select>
+                                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
+                                                <svg class="fill-current h-3 w-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-[10px] text-slate-400 italic">
+                                    ⚙️ Tự động tối ưu: Layout: <span class="font-semibold text-slate-600">${scene.layout || 'cards'}</span> | Nền: <span class="font-semibold text-slate-600">${scene.background_type || 'particles'}</span> | Màu chủ đạo: <span class="font-semibold text-slate-600">${scene.theme_color || 'mặc định'}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">Lời thoại thuyết minh (Tiếng Việt)</label>
+                                <textarea onchange="updateInfoSceneData(${sIdx}, 'narration', this.value)" rows="3" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 text-xs focus:outline-none focus:bg-white focus:border-red-500 text-slate-900">${scene.narration}</textarea>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-100">
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wider">Các thẻ nội dung UI (Tối đa 4)</label>
+                                ${scene.elements.length < 4 ? '<button onclick="addInfoElement(' + sIdx + ')" class="text-[10px] bg-slate-100 hover:bg-slate-200 px-2 py-0.5 rounded text-slate-700 font-semibold">➕ Thêm thẻ</button>' : ''}
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                ${elementsHtml}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function saveInfographicScript() {
+            if (infographicScenes.length === 0) {
+                alert("Chưa có kịch bản để lưu!");
+                return;
+            }
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(infographicScenes, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "infographic_script.json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        }
+
+        function loadInfographicScript(input) {
+            const file = input.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const scenes = JSON.parse(e.target.result);
+                    if (!Array.isArray(scenes)) {
+                        throw new Error("Dữ liệu kịch bản không đúng định dạng JSON Array.");
+                    }
+                    infographicScenes = scenes;
+                    renderInfographicScenes();
+                    alert("Tải kịch bản thành công!");
+                } catch (err) {
+                    alert("Lỗi đọc kịch bản: " + err.message);
+                }
+                input.value = "";
+            };
+            reader.readAsText(file);
+        }
+
+        function addInfoScene() {
+            infographicScenes.push({
+                index: infographicScenes.length + 1,
+                title: "Tiêu đề phân cảnh mới",
+                highlighted_word: "",
+                layout: "cards",
+                background_type: "particles",
+                elements: [
+                    { icon: "Sparkles", label: "Thẻ nội dung 1", subtext: "Chi tiết mô tả thẻ 1" }
+                ],
+                narration: "Nội dung thuyết minh phân cảnh mới."
+            });
+            renderInfographicScenes();
+        }
+
+        function deleteInfoScene(index) {
+            infographicScenes.splice(index, 1);
+            // Re-index scenes
+            infographicScenes.forEach((s, idx) => {
+                s.index = idx + 1;
+            });
+            renderInfographicScenes();
+        }
+
+        function addInfoElement(sceneIndex) {
+            if (infographicScenes[sceneIndex].elements.length >= 4) return;
+            infographicScenes[sceneIndex].elements.push({
+                icon: "Sparkles",
+                label: "Thẻ nội dung mới",
+                subtext: "Chi tiết mô tả thẻ mới"
+            });
+            renderInfographicScenes();
+        }
+
+        function deleteInfoElement(sceneIndex, elIndex) {
+            infographicScenes[sceneIndex].elements.splice(elIndex, 1);
+            renderInfographicScenes();
+        }
+
+
+
+        function updateInfoSceneData(sceneIndex, field, value) {
+            infographicScenes[sceneIndex][field] = value;
+        }
+
+        function updateInfoElementData(sceneIndex, elIndex, field, value) {
+            infographicScenes[sceneIndex].elements[elIndex][field] = value;
+        }
+
+        async function startInfographicVideoGeneration() {
+            const isManual = document.getElementById("info-mode-manual").classList.contains("hidden") === false;
+            const topic = document.getElementById("info-topic").value;
+            const sceneCount = parseInt(document.getElementById("info-scene-count").value);
+            const voiceId = document.getElementById("info-voice").value;
+            const speed = parseFloat(document.getElementById("info-tts-speed").value);
+            const engine = ttsEngines.info;
+            const themeColor = document.getElementById("info-theme-color").value;
+            const bgm = document.getElementById("info-bgm").value;
+            const bgmVolume = parseFloat(document.getElementById("info-bgm-volume").value);
+            const importedText = document.getElementById("imported-info-raw-text").value;
+
+            if (isManual && infographicScenes.length === 0) {
+                alert("Vui lòng sinh kịch bản hoặc thêm phân cảnh thủ công trước!");
+                return;
+            }
+
+            if (!isManual && !topic.trim() && !importedText.trim()) {
+                alert("Vui lòng nhập chủ đề video hoặc tải tệp kịch bản!");
+                return;
+            }
+
+            const progressContainer = document.getElementById("info-progress-container");
+            const progressBar = document.getElementById("info-progress-bar");
+            const progressPercent = document.getElementById("info-progress-percent");
+            const progressStatus = document.getElementById("info-progress-status");
+            const resultContainer = document.getElementById("info-video-result-container");
+            const videoPlayer = document.getElementById("info-video-player");
+            const downloadBtn = document.getElementById("info-download-btn");
+
+            progressContainer.classList.remove("hidden");
+            resultContainer.classList.add("hidden");
+            progressBar.style.width = "0%";
+            progressPercent.innerText = "0%";
+            progressStatus.innerText = "Đang gửi yêu cầu khởi tạo...";
+
+            try {
+                const res = await fetch(`${API_URL}/api/generate/infographic`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        mode: isManual ? "Manual" : "Auto",
+                        topic: topic,
+                        scene_count: sceneCount,
+                        scenes: isManual ? infographicScenes : [],
+                        voice_id: voiceId,
+                        tts_speed: speed,
+                        tts_engine: engine,
+                        theme_color: themeColor,
+                        bgm_path: bgm ? bgm : null,
+                        bgm_volume: bgmVolume,
+                        imported_text: importedText ? importedText : null
+                    })
+                });
+
+                const data = await res.json();
+                if (res.status !== 200) throw new Error(data.detail);
+
+                const taskId = data.task_id;
+                
+                // Start polling progress
+                const interval = setInterval(async () => {
+                    try {
+                        const progRes = await fetch(`${API_URL}/api/tasks/${taskId}/progress`);
+                        const progData = await progRes.json();
+                        
+                        if (progRes.status !== 200) throw new Error(progData.detail);
+
+                        const percent = Math.round(progData.progress * 100);
+                        progressBar.style.width = `${percent}%`;
+                        progressPercent.innerText = `${percent}%`;
+                        progressStatus.innerText = progData.message;
+
+                        if (progData.completed) {
+                            clearInterval(interval);
+                            if (progData.error) {
+                                alert("Dựng video lỗi: " + progData.error);
+                                progressStatus.innerText = "❌ Lỗi: " + progData.error;
+                            } else {
+                                progressStatus.innerText = "🎉 Hoàn tất!";
+                                videoPlayer.src = `${API_URL}${progData.video_url}`;
+                                downloadBtn.href = `${API_URL}${progData.video_url}`;
+                                resultContainer.classList.remove("hidden");
+                            }
+                        }
+                    } catch (pollErr) {
+                        clearInterval(interval);
+                        alert("Lỗi kiểm tra tiến trình: " + pollErr.message);
+                    }
+                }, 1500);
+
+            } catch (err) {
+                alert("Khởi tạo tiến trình dựng video lỗi: " + err.message);
+                progressStatus.innerText = "❌ Lỗi: " + err.message;
+            }
+        }
+
+        // Drag and drop asset files logic
+        function initDragAndDrop() {
+            const dropZone = document.getElementById("drop-zone");
+            const fileInput = document.getElementById("custom-file-input");
+
+            dropZone.addEventListener("click", () => fileInput.click());
+
+            dropZone.addEventListener("dragover", (e) => {
+                e.preventDefault();
+                dropZone.classList.add("border-red-500");
+            });
+
+            dropZone.addEventListener("dragleave", () => {
+                dropZone.classList.remove("border-red-500");
+            });
+
+            dropZone.addEventListener("drop", (e) => {
+                e.preventDefault();
+                dropZone.classList.remove("border-red-500");
+                handleUploadedCustomFiles(e.dataTransfer.files);
+            });
+
+            fileInput.addEventListener("change", () => {
+                handleUploadedCustomFiles(fileInput.files);
+            });
+        }
+
+        async function handleUploadedCustomFiles(files) {
+            if (files.length === 0) return;
+            
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const formData = new FormData();
+                formData.append("file", file);
+                
+                try {
+                    const res = await fetch(`${API_URL}/api/upload`, {
+                        method: "POST",
+                        body: formData
+                    });
+                    const data = await res.json();
+                    uploadedCustomAssets.push({
+                        filename: data.filename,
+                        originalName: file.name,
+                        type: file.type.startsWith("image") ? "image" : "video"
+                    });
+                } catch (err) {
+                    console.error("File upload error:", err);
+                }
+            }
+            renderCustomAssetsPreview();
+        }
+
+        function renderCustomAssetsPreview() {
+            const container = document.getElementById("uploaded-assets-container");
+            const countEl = document.getElementById("uploaded-assets-count");
+            const listEl = document.getElementById("uploaded-assets-list");
+
+            if (uploadedCustomAssets.length === 0) {
+                container.classList.add("hidden");
+                return;
+            }
+
+            container.classList.remove("hidden");
+            countEl.innerText = uploadedCustomAssets.length;
+            listEl.innerHTML = "";
+
+            uploadedCustomAssets.forEach((asset, idx) => {
+                const previewSrc = asset.type === "image" ? `/temp/uploads/${asset.filename}` : "https://placehold.co/100x100?text=Video";
+                listEl.innerHTML += `
+                    <div class="relative bg-slate-50 border border-slate-200 p-1.5 rounded-lg group shadow-sm">
+                        <img src="${previewSrc}" class="w-full h-16 object-cover rounded-md border border-slate-100">
+                        <div class="text-[9px] text-slate-500 mt-1 truncate font-medium">${asset.originalName}</div>
+                        <button onclick="deleteCustomAsset(${idx})" class="absolute top-1 right-1 bg-red-600 text-white text-[8px] p-0.5 rounded-full hover:bg-red-700">✕</button>
+                    </div>
+                `;
+            });
+        }
+
+        function deleteCustomAsset(index) {
+            uploadedCustomAssets.splice(index, 1);
+            renderCustomAssetsPreview();
+        }
+
+        // Start generation process
+        async function startVideoGeneration(tabKey) {
+            let requestUrl = "";
+            let requestBody = {};
+
+            const progContainer = document.getElementById(`${tabKey}-progress-container`);
+            const progBar = document.getElementById(`${tabKey}-progress-bar`);
+            const progMsg = document.getElementById(`${tabKey}-progress-msg`);
+            const progPct = document.getElementById(`${tabKey}-progress-pct`);
+            const videoOutput = document.getElementById(`${tabKey}-video-output`);
+
+            // Hide output
+            videoOutput.classList.add("hidden");
+
+            if (tabKey === "local") {
+                const mode = document.getElementById("local-mode-auto").classList.contains("hidden") ? "Manual" : "Auto";
+                const topic = document.getElementById("local-topic").value;
+                const count = parseInt(document.getElementById("local-scene-count").value);
+                const voice = document.getElementById("local-voice").value;
+                const speed = parseFloat(document.getElementById("local-tts-speed").value);
+                const engine = ttsEngines.local;
+                const template = selectedTemplates.local;
+                
+                const bgm = document.getElementById("local-bgm").value;
+                const bgmPath = bgm ? `bgm/${bgm}` : null;
+                const bgmVolume = parseFloat(document.getElementById("local-bgm-volume").value);
+
+                if (mode === "Auto" && !topic.trim()) {
+                    alert("Vui lòng nhập chủ đề video!");
+                    return;
+                }
+                
+                requestUrl = "/api/generate/local";
+                requestBody = {
+                    mode,
+                    topic,
+                    scene_count: count,
+                    scenes: manualScenes,
+                    voice_id: voice,
+                    tts_speed: speed,
+                    tts_engine: engine,
+                    template,
+                    bgm_path: bgmPath,
+                    bgm_volume: bgmVolume
+                };
+            } else {
+                // custom
+                const title = document.getElementById("custom-video-title").value;
+                const intent = document.getElementById("custom-intent").value;
+                const duration = parseInt(document.getElementById("custom-duration").value);
+                const voice = document.getElementById("custom-voice").value;
+                const speed = parseFloat(document.getElementById("custom-tts-speed").value);
+                const engine = ttsEngines.custom;
+                const template = selectedTemplates.custom;
+                
+                const bgm = document.getElementById("custom-bgm").value;
+                const bgmPath = bgm ? `bgm/${bgm}` : null;
+                const bgmVolume = parseFloat(document.getElementById("custom-bgm-volume").value);
+                const vlm = document.getElementById("custom-vlm").value;
+
+                if (uploadedCustomAssets.length === 0) {
+                    alert("Vui lòng tải lên ít nhất một ảnh hoặc video!");
+                    return;
+                }
+                if (!title.trim()) {
+                    alert("Vui lòng nhập tiêu đề video!");
+                    return;
+                }
+
+                requestUrl = "/api/generate/custom";
+                requestBody = {
+                    uploaded_assets: uploadedCustomAssets.map(a => a.filename),
+                    video_title: title,
+                    intent,
+                    duration,
+                    voice_id: voice,
+                    tts_speed: speed,
+                    tts_engine: engine,
+                    template,
+                    bgm_path: bgmPath,
+                    bgm_volume: bgmVolume,
+                    analysis_vlm_model: vlm
+                };
+            }
+
+            // Show progress indicator
+            progContainer.classList.remove("hidden");
+            progBar.style.width = "5%";
+            progMsg.innerText = "🚀 Đang khởi tạo tiến trình dựng video...";
+            progPct.innerText = "5%";
+
+            try {
+                const res = await fetch(`${API_URL}${requestUrl}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(requestBody)
+                });
+                const data = await res.json();
+                if (res.status !== 200) throw new Error(data.detail);
+
+                // Start polling task progress
+                pollTaskProgress(tabKey, data.task_id);
+            } catch (err) {
+                alert("Dựng video lỗi: " + err.message);
+                progContainer.classList.add("hidden");
+            }
+        }
+
+        // Poll task progress updates
+        function pollTaskProgress(tabKey, taskId) {
+            const progBar = document.getElementById(`${tabKey}-progress-bar`);
+            const progMsg = document.getElementById(`${tabKey}-progress-msg`);
+            const progPct = document.getElementById(`${tabKey}-progress-pct`);
+            
+            const timer = setInterval(async () => {
+                try {
+                    const res = await fetch(`${API_URL}/api/tasks/${taskId}/progress`);
+                    const data = await res.json();
+                    
+                    const pctVal = Math.round(data.progress * 100);
+                    progBar.style.width = `${pctVal}%`;
+                    progPct.innerText = `${pctVal}%`;
+                    progMsg.innerText = data.message;
+
+                    if (data.error) {
+                        clearInterval(timer);
+                        alert("Lỗi tiến trình dựng: " + data.error);
+                        progMsg.innerText = "❌ Lỗi: " + data.error;
+                    } else if (data.completed) {
+                        clearInterval(timer);
+                        // Display output player
+                        displayFinalVideo(tabKey, data.video_url);
+                    }
+                } catch (err) {
+                    clearInterval(timer);
+                    console.error("Polling error:", err);
+                }
+            }, 1000);
+        }
+
+        function displayFinalVideo(tabKey, videoUrl) {
+            const videoOutput = document.getElementById(`${tabKey}-video-output`);
+            const player = document.getElementById(`${tabKey}-output-player`);
+            const downloadBtn = document.getElementById(`${tabKey}-download-btn`);
+
+            player.src = videoUrl;
+            downloadBtn.href = videoUrl;
+            videoOutput.classList.remove("hidden");
+            player.scrollIntoView({ behavior: "smooth" });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="template:media-width" content="1080">
+    <meta name="template:media-height" content="1920">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 1080px;
+            height: 1920px;
+            background: #0a0a0a;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .page-container {
+            width: 1080px;
+            height: 1920px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .headline-banner {
+            width: 1080px;
+            background: #facc15;
+            padding: 40px 30px;
+            box-sizing: border-box;
+            text-align: center;
+            border-bottom: 5px solid #eab308;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .headline-text {
+            font-size: 38px;
+            font-weight: 900;
+            color: #000000;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+        
+        .media-container {
+            width: 1080px;
+            height: 1080px;
+            overflow: hidden;
+            background: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .media-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .subtitle-section {
+            width: 1080px;
+            background: #171717;
+            border-top: 2px solid #262626;
+            padding: 50px 60px 70px 60px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        
+        .text {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.6;
+            color: #ffffff;
+            margin: 0;
+        }
+        
+        .text span {
+            color: #facc15;
+            background: rgba(250, 204, 21, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        
+        .footer-watermark {
+            font-size: 22px;
+            font-weight: 900;
+            color: #ef4444;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="headline-banner">
+            <h1 class="headline-text">{{title}}</h1>
+        </div>
+        
+        <div class="media-container">
+            <img src="{{image}}" alt="Frame Image">
+        </div>
+        
+        <div class="subtitle-section">
+            <div class="text">{{text}}</div>
+        </div>
+    </div>
+</body>
+</html>
