@@ -657,7 +657,8 @@ def check_assets():
     try:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
-            playwright_installed = True
+            import os
+            playwright_installed = os.path.exists(p.chromium.executable_path)
     except Exception:
         pass
         
